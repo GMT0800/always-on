@@ -1,0 +1,32 @@
+# Build outputs
+build/
+build-*/
+release/
+out/
+
+# Private config (contains Store identity & publisher info)
+build.config.ps1
+
+# Signing certificates & keys
+*.pfx
+*.cer
+*.p12
+*.key
+*.pem
+*.snk
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# CMake
+CMakeSettings.json
+CMakeUserPresets.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
