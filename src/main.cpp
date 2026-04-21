@@ -514,6 +514,18 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 // Entry point
 // ============================================================
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int nCmdShow) {
+    // ---- Single-instance check ----
+    HANDLE hMutex = CreateMutexW(nullptr, FALSE, L"AlwaysOn_SingleInstance_Mutex");
+    if (GetLastError() == ERROR_ALREADY_EXISTS) {
+        HWND existing = FindWindowW(WNDCLS, WNDTITLE);
+        if (existing) {
+            ShowWindow(existing, SW_SHOW);
+            SetForegroundWindow(existing);
+        }
+        if (hMutex) CloseHandle(hMutex);
+        return 0;
+    }
+
     g_hInst = hInstance;
 
     // DPI awareness
@@ -564,5 +576,6 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int nCmdShow) {
     }
 
     GdiplusShutdown(g_gdipTok);
+    if (hMutex) CloseHandle(hMutex);
     return (int)msg.wParam;
 }
